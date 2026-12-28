@@ -136,3 +136,44 @@ footer { padding-block: 0 2.5rem; color: var(--muted); font-size: 0.95rem; }
 .links { gap: 0.6rem; }
 .links a { display: block; padding: 0.35rem 0.95rem; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); font-weight: 500; }
 .coffee .links a:hover { background: var(--ink); color: var(--page); }
+
+/* Motion. Everything here is skipped when the visitor asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance */
+  .intro-text > * { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .intro-text > p { animation-delay: 0.1s; }
+  .intro-text > .actions { animation-delay: 0.2s; }
+  .stage img { animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+
+  /* Brackets and avatar drift with the pointer (--mx and --my are set in main.js) */
+  .bracket { translate: calc(var(--mx, 0) * -22px) calc(var(--my, 0) * -16px); transition: translate 0.3s ease-out; }
+  .stage img { translate: calc(var(--mx, 0) * 8px) 0; transition: translate 0.3s ease-out; }
+
+  /* Hover */
+  .projects li, .button, .links a { transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+  .projects li:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--code) 55%, transparent); }
+  .button:hover, .links a:hover { transform: translateY(-3px); }
+
+  /* Scroll effects, in browsers with scroll-driven animations */
+  @supports (animation-timeline: view()) {
+    .split h2, .projects li, .about-body > *, .coffee {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .site::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: var(--code);
+      transform-origin: left;
+      animation: progress linear;
+      animation-timeline: scroll();
+    }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+/* "translate", not "transform", so the hover lift still works on revealed cards */
+@keyframes reveal { from { opacity: 0; translate: 0 48px; } }
+@keyframes progress { from { scale: 0 1; } }
