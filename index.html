@@ -6,7 +6,7 @@
   <title>Digin Antony, Forward Deployed Engineer and AI Developer</title>
   <meta name="description" content="Digin Antony is a Forward Deployed Engineer and AI developer in India who takes AI from model to full stack product.">
   <link rel="canonical" href="https://digin777.github.io/Digin-Antony/">
-  <meta name="theme-color" content="#1747b5">
+  <meta name="theme-color" content="#bfdcf5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Digin Antony">
   <meta property="og:description" content="Forward Deployed Engineer and AI developer.">
@@ -17,6 +17,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}</script>
   <script src="main.js" defer></script>
   <script type="application/ld+json">
   {
@@ -37,37 +38,52 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="hero">
-    <header class="wrap bar">
+  <header class="site">
+    <div class="wrap bar">
       <a class="name" href="./">Digin Antony</a>
       <nav aria-label="Main">
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-    </header>
-
-    <div class="wrap intro">
-      <div class="intro-text">
-        <h1>I take AI out of the demo and into the real world.</h1>
-        <p>I’m Digin, a Forward Deployed Engineer and AI developer in India. I work close to the people with the problem, figure out what they need, and ship it, from model to full stack product.</p>
-        <p class="actions">
-          <a class="button" href="#contact">Get in touch</a>
-          <a class="button ghost" href="https://github.com/digin777">View GitHub</a>
-        </p>
-      </div>
-      <img class="portrait" src="assets/portrait.webp" width="640" height="800" alt="Digin Antony smiling, standing in a tiled courtyard" fetchpriority="high">
+      <button type="button" id="theme" hidden>Dark mode</button>
     </div>
-  </div>
+  </header>
 
   <main id="main">
+    <div class="hero">
+      <div class="wrap intro">
+        <div class="intro-text">
+          <h1>I take AI out of the demo and into the real world.</h1>
+          <p>I’m Digin, a Forward Deployed Engineer and AI developer in India. I work close to the people with the problem, figure out what they need, and ship it, from model to full stack product.</p>
+          <p class="actions">
+            <a class="button" href="#contact">Get in touch</a>
+            <a class="button ghost" href="https://github.com/digin777">View GitHub</a>
+          </p>
+        </div>
+        <div class="stage">
+          <span class="bracket open" aria-hidden="true"></span>
+          <span class="bracket close" aria-hidden="true"></span>
+          <img src="assets/avatar.webp" width="1024" height="1024" alt="Cartoon avatar of Digin in a dark hoodie, with headphones and a cup of coffee" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+
     <section id="work" class="wrap split">
       <h2>Work</h2>
       <ul class="projects">
-        <li>
-          <h3><a href="https://github.com/digin777/NNLib">NNLib</a></h3>
-          <p>A small neural network framework written from scratch in Python, with dense layers and ReLU, sigmoid, tanh, unit step and softmax activations.</p>
-          <span>Python</span>
+        <li class="featured">
+          <div>
+            <h3><a href="https://github.com/digin777/NNLib">NNLib</a></h3>
+            <p>A small neural network framework written from scratch in Python, with dense layers and ReLU, sigmoid, tanh, unit step and softmax activations.</p>
+            <span>Python</span>
+          </div>
+          <pre tabindex="0" aria-label="NNLib usage example"><code>nnt = NeuralNetwork()
+nnt.addLayer(
+    Layer_Dense(4, 3, act_func=Act_Sigmoid))
+nnt.fit_data(X, Y)
+
+out = nnt.predict(Tensor([[1, 0, 1, 1]]))</code></pre>
         </li>
         <li>
           <h3><a href="https://github.com/digin777/Chamelon">Chamelon</a></h3>
@@ -89,20 +105,21 @@
 
     <section id="about" class="wrap split">
       <h2>About</h2>
-      <div>
+      <div class="about-body">
+        <img class="photo" src="assets/portrait.webp" width="640" height="800" alt="Digin Antony smiling, standing in a tiled courtyard" loading="lazy">
         <p class="lead">I build AI-powered products, from prototype to production, and I’m available for freelance work.</p>
         <p>My code is preserved in the GitHub Arctic Code Vault. Away from the keyboard it’s screenwriting, travel and hunting for good food.</p>
         <dl class="stack">
-          <div><dt>Languages</dt><dd>Python, JavaScript, C++</dd></div>
-          <div><dt>Frontend</dt><dd>React, Vue</dd></div>
-          <div><dt>Backend</dt><dd>Node.js, GraphQL</dd></div>
-          <div><dt>Data</dt><dd>MySQL, Firebase</dd></div>
-          <div><dt>Tools</dt><dd>Git</dd></div>
+          <div><dt>Languages</dt><dd>JavaScript, TypeScript, Python, C++, Rust</dd></div>
+          <div><dt>Frontend</dt><dd>React, Next.js, Angular, Vue</dd></div>
+          <div><dt>Backend</dt><dd>Node.js, NestJS, Bun, GraphQL</dd></div>
+          <div><dt>Data</dt><dd>MongoDB, PostgreSQL, MySQL, Firebase</dd></div>
+          <div><dt>Tools</dt><dd>Git, GitHub, GitLab</dd></div>
         </dl>
       </div>
     </section>
 
-    <section id="contact" class="wrap split">
+    <section id="contact" class="wrap split coffee">
       <h2>Contact</h2>
       <div>
         <p class="lead">Got an idea, a bug or a plot twist?</p>

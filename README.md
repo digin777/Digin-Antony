@@ -18,8 +18,8 @@ Then open <http://localhost:8000>.
 |---|---|
 | `index.html` | All content: intro, projects, stack, links |
 | `styles.css` | Colours (top of the file), layout, light and dark themes |
-| `main.js` | Copy-email button and footer year |
-| `assets/` | Photo, icons, social preview image, fonts |
+| `main.js` | Theme toggle, copy-email button, footer year |
+| `assets/` | Avatar, photo, icons, social preview image, fonts |
 
 ## Deploy
 
